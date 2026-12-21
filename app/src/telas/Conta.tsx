@@ -9,6 +9,7 @@ const campo = "min-h-11 w-full rounded-xl border border-borda bg-black/20 px-3 t
 export function Conta({ aparelho, aoEntrar }: { aparelho: Aparelho; aoEntrar: (s: Sessao) => void }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [mostrarSenha, setMostrarSenha] = useState(false);
   const [nome, setNome] = useState("");
   const [criar, setCriar] = useState(false);
   const [esqueci, setEsqueci] = useState(false);
@@ -45,7 +46,7 @@ export function Conta({ aparelho, aoEntrar }: { aparelho: Aparelho; aoEntrar: (s
           <form onSubmit={aoEnviar} className="space-y-3" aria-label={criar ? "Criar conta" : "Entrar"}>
             {criar && <label className="block text-sm"><span className="text-suave">Seu nome</span><input className={campo} autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} required /></label>}
             <label className="block text-sm"><span className="text-suave">E-mail do Vetorial ID</span><input className={campo} type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-            <label className="block text-sm"><span className="text-suave">Senha</span><input className={campo} type="password" autoComplete={criar ? "new-password" : "current-password"} minLength={criar ? 8 : undefined} value={senha} onChange={(e) => setSenha(e.target.value)} required /></label>
+            <div className="block text-sm"><label htmlFor="vetorial-id-senha" className="text-suave">Senha</label><div className="flex gap-2"><input id="vetorial-id-senha" className={`${campo} min-w-0 flex-1`} type={mostrarSenha ? "text" : "password"} autoComplete={criar ? "new-password" : "current-password"} minLength={criar ? 8 : undefined} placeholder="Sua senha do Vetorial ID" value={senha} onChange={(e) => setSenha(e.target.value)} required /><button type="button" aria-pressed={mostrarSenha} className="min-h-11 shrink-0 rounded-xl border border-borda bg-black/20 px-3 text-sm" onClick={() => setMostrarSenha((v) => !v)}>{mostrarSenha ? "Ocultar" : "Mostrar"}</button></div></div>
             {erro && <Aviso tom="erro">{erro}</Aviso>}
             {criar && (
               <div className="space-y-3 rounded-xl border border-borda p-3">
