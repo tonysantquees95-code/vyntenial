@@ -1,5 +1,15 @@
 # Vyntenial
 
+[![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/vyntenial?style=social)](https://github.com/tonysantquees95-code/vyntenial/stargazers)
+
+⭐ **Curtiu? Deixe uma estrela!** Sou o Toni, desenvolvedor vibecode solo da Vetorial Tech — cada estrela ajuda a divulgar meu trabalho e meus projetos. Obrigado!
+
+⭐ **Liked it? Leave a star!** I'm Toni, a solo vibecode developer behind Vetorial Tech — every star helps spread the word about my work and projects. Thank you!
+
+## English
+
+AI-powered expense tracker by Vetorial Tech. Android (Capacitor) and Windows (Tauri), same interface.
+
 Controle de gastos com inteligência artificial, da Vetorial Tech. Android (Capacitor) e Windows (Tauri), mesma interface.
 
 - Lance por frase ("gastei 45 no mercado ontem"), por foto da nota (Groq) ou à mão.
